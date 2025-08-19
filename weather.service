@@ -1,0 +1,13 @@
+[Unit]
+Description=Weather MOTD Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/default/weather
+ExecStart=/usr/local/sbin/weather.sh
+
+[Install]
+WantedBy=multi-user.target
